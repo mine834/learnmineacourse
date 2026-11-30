@@ -180,7 +180,7 @@ export const homeContentDefaults = {
     title: 'Танд тохирох сурах аргаа олъё',
     body: '5–7 минутын асуулгаар таны зорилго, одоогийн арга, боломжит цагийг тодруулж, бодит төлөвлөгөө санал болгоно.',
     button_text: 'Үнэлгээг эхлүүлэх →',
-    button_url: '/assessment/questions',
+    button_url: '/assessment',
     duration: '5–7',
     duration_unit: 'минут',
     benefits: [
@@ -252,7 +252,7 @@ export const homeContentDefaults = {
     title: 'Өөрт тохирох аргаар өнөөдөр эхэл.',
     body: 'Таны сурах зорилго, түвшин, боломжит цагт тохирсон эхний алхмаа олоорой.',
     button_text: 'Сурах аргаа тодорхойлох →',
-    button_url: '/assessment/questions',
+    button_url: '/assessment',
   },
 
   footer: {

@@ -113,7 +113,18 @@ export default function AssessmentQuestionsPage() {
   }
 
   function goBack() {
-    if (lockedRef.current) return;
+    if (lockedRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+      lockedRef.current = false;
+      setSelectedOption(null);
+
+      setAnswers((previous) => {
+        const copy = { ...previous };
+        delete copy[currentQuestion.id];
+        return copy;
+      });
+    }
     if (currentIndex === 0) {
       router.push("/assessment");
       return;

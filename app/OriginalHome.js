@@ -676,7 +676,7 @@ export default function Home({ books = [], homeContent = null, editorSettings = 
 
         <Link
           className="whiteBtn"
-          href={url(home.assessment.button_url, '/survey')}
+          href="/assessment"
           style={{
             background: home.assessment.style.button_background,
             color: home.assessment.style.button_text_color,
@@ -873,7 +873,7 @@ export default function Home({ books = [], homeContent = null, editorSettings = 
 
         <Link
           className="whiteBtn"
-          href={url(home.finalCta.button_url, '/survey')}
+          href="/assessment"
         >
           {home.finalCta.button_text}
         </Link>

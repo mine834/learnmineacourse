@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import styles from './PublicPages.module.css'
-const links = [['Нүүр','/'],['TOPIK','/topik'],['K-Drama','/kdrama'],['Цахим ном','/books'],['Сурах','/learn']]
+const links = [['Нүүр','/'],['TOPIK','/topik'],['K-Drama','/kdrama'],['Цахим ном','/books'],['Үсэг 3D','/hangul'],['Сурах','/learn']]
 export default function PublicHeader({ active }) {
   return <header className={styles.header}><div className={styles.headerInner}>
     <Link href="/" className={styles.logo}>learnminea<span>.</span></Link>

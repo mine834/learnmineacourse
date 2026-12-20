@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import styles from './hangul.module.css'
+import { hangulFontVars } from './fonts'
 
 /* ------------------------------------------------------------------ */
 /* Content                                                             */
@@ -89,7 +90,7 @@ function speak(text) {
 /* Scene                                                               */
 /* ------------------------------------------------------------------ */
 
-async function buildScene(canvas, stateRef, hooks) {
+async function buildScene(canvas, stateRef, hooks, opts = {}) {
   const THREE = await import('three')
   const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js')
   const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js')
@@ -370,9 +371,9 @@ async function buildScene(canvas, stateRef, hooks) {
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     // keep the object comfortably framed on narrow screens
-    camera.fov = camera.aspect < 0.9 ? 44 : 32
+    camera.fov = (camera.aspect < 0.9 ? 44 : 32) * (opts.fovScale || 1)
     // on wide screens push the object right, clear of the text panel
-    if (camera.aspect > 1.1) camera.setViewOffset(w, h, -w * 0.1, 0, w, h)
+    if (opts.shiftRight && camera.aspect > 1.1) camera.setViewOffset(w, h, -w * 0.1, 0, w, h)
     else camera.clearViewOffset()
     camera.updateProjectionMatrix()
   }
@@ -489,7 +490,8 @@ async function buildScene(canvas, stateRef, hooks) {
 /* Component                                                           */
 /* ------------------------------------------------------------------ */
 
-export default function HangulViewer() {
+export default function HangulViewer({ variant = 'page' }) {
+  const isHero = variant === 'hero'
   const canvasRef = useRef(null)
   const apiRef = useRef(null)
   const stateRef = useRef({ apart: 0, view: 'whole', measure: false, order: false })
@@ -510,7 +512,7 @@ export default function HangulViewer() {
   useEffect(() => {
     let cancelled = false
     let api = null
-    buildScene(canvasRef.current, stateRef, { onTags: t => !cancelled && setTags(t) })
+    buildScene(canvasRef.current, stateRef, { onTags: t => !cancelled && setTags(t) }, { shiftRight: !isHero, fovScale: isHero ? 0.82 : 1 })
       .then(a => {
         if (cancelled) return a.dispose()
         api = a
@@ -527,6 +529,8 @@ export default function HangulViewer() {
       apiRef.current = null
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
     }
+    // the scene is built once; variant never changes for a mounted viewer
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const chooseView = useCallback(id => {
@@ -547,8 +551,26 @@ export default function HangulViewer() {
 
   const card = VIEWS.find(v => v.id === view) || VIEWS[0]
 
+  const soundButton = (
+          <button
+            type="button"
+            className={`${styles.sound} ${speaking ? styles.soundLive : ''}`}
+            aria-pressed={sound}
+            onClick={() => setSound(s => !s)}
+          >
+            <span className={styles.bars} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+            {sound ? 'Дуу асаалттай' : 'Дуу унтраалттай'}
+          </button>
+  )
+
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${isHero ? styles.hero : ''} ${hangulFontVars}`}>
+      {!isHero && (
       <header className={styles.masthead}>
         <Link className={styles.wordmark} href="/">
           learnminea<span>.</span>
@@ -560,23 +582,11 @@ export default function HangulViewer() {
             </Link>
           ))}
         </nav>
-        <button
-          type="button"
-          className={`${styles.sound} ${speaking ? styles.soundLive : ''}`}
-          aria-pressed={sound}
-          onClick={() => setSound(s => !s)}
-        >
-          <span className={styles.bars} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-          {sound ? 'Дуу асаалттай' : 'Дуу унтраалттай'}
-        </button>
+        {soundButton}
       </header>
+      )}
 
-      <main className={styles.stage}>
+      <div className={styles.stage}>
         <p className={styles.cover} aria-hidden="true">
           <span className={styles.coverOutline}>한</span>
           <span className={styles.coverSolid}>글</span>
@@ -626,12 +636,16 @@ export default function HangulViewer() {
           <p className={styles.waiting}>Таны хөтөч 3D зураг харуулж чадсангүй. Доорх товчлуурууд дуудлагыг тоглуулсаар байна.</p>
         )}
 
-        <section className={styles.panel} aria-labelledby="hv-title">
-          <p className={styles.eyebrow}>Хичээл № 1 · 한글</p>
-          <h1 id="hv-title">
-            Хангул <em>үсэг</em>
-          </h1>
-          <p className={styles.note}>Гийгүүлэгч, эгшиг, 받침. Чирж эргүүлээрэй.</p>
+        <section className={styles.panel} aria-label="3D үсгийн удирдлага">
+          {!isHero && (
+            <>
+              <p className={styles.eyebrow}>Хичээл № 1 · 한글</p>
+              <h1>
+                Хангул <em>үсэг</em>
+              </h1>
+              <p className={styles.note}>Гийгүүлэгч, эгшиг, 받침. Чирж эргүүлээрэй.</p>
+            </>
+          )}
 
           <div className={styles.group} role="group" aria-label="Харах">
             {VIEWS.map(v => (
@@ -675,8 +689,8 @@ export default function HangulViewer() {
                 {JAMO.find(j => j.key === view).glyph} нэрийг сонсох
               </button>
             )}
+            {isHero && soundButton}
           </div>
-
         </section>
 
         <div className={styles.card} aria-live="polite">
@@ -684,7 +698,7 @@ export default function HangulViewer() {
           <h2>{card.title}</h2>
           <p>{card.text}</p>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

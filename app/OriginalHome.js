@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { TopikInfoSection, GksInfoSection } from './components/InfoSections'
 import { useState, useEffect } from 'react'
 import { localizeHomeContent, safeHomeLink } from './lib/homeContent.mjs'
+import HangulViewer from './hangul/HangulViewer'
 
 const study = [
   {sy:'가',title:'Үгийн сан',desc:'Өдөр тутамд хамгийн түрүүнд хэрэглэх үгс',href:'/books'},
@@ -469,61 +470,7 @@ export default function Home({ books = [], homeContent = null, editorSettings = 
       letterSpacing: `${editorSettings.heroSubtitleLetterSpacing ?? 0}px`,
     }}>
       {(lang !== 'MN' ? home.hero.body : (editorSettings.heroSubtitle ?? home.hero.body))}
-    </p><form className="search" onSubmit={searchNow}><span>⌕</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={home.hero.search_placeholder}/><button>{home.hero.search_button}</button></form></div><div className="floating" aria-hidden="true">
-      {editorSettings.heroImage &&
-        /^https?:\/\//i.test(editorSettings.heroImage) && (
-          <img
-            src={editorSettings.heroImage}
-            alt=""
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'contain',
-              opacity: 0.35,
-              pointerEvents: 'none',
-            }}
-          />
-        )}<div className="floatCard cardOne">오늘 뭐 해요?</div><div className="floatCard cardTwo">-고 싶어요</div><div className="floatCard cardThree"><small>♬</small>TOPIK II</div><div className="floatCard cardFour">진짜?</div><div
-  className="ticket"
-  style={{
-    top: `${Number(editorSettings.ticketTop ?? 44)}%`,
-    left: `${Number(editorSettings.ticketLeft ?? 58)}%`,
-    transform: `translate(-50%, -50%) rotate(${Number(editorSettings.ticketRotate ?? 5)}deg) scale(${Number(editorSettings.ticketScale ?? 0.68)})`,
-    transformOrigin: 'center center',
-    background: editorSettings.ticketBackground || '#fffdfb',
-    color: editorSettings.ticketTextColor || '#222032',
-    '--ticket-accent': editorSettings.ticketAccentColor || '#ff747b',
-  }}
->
-
-<div className="ticketName">
-  {editorSettings.ticketTitle ?? 'LEARN ✦ MINEA'}
-</div>
-<div className="ticketSub">
-  {editorSettings.ticketSubtitle ?? 'KOREAN LEARNING · STUDENT PASS'}
-</div>
-<div className="ticketLine" />
-<div className="ticketRows">
-  <div className="ticketLabels">
-    {String(editorSettings.ticketLabels ?? 'Суралцагч\nСургалт\nСистем\nАхиц')
-      .replace(/\\n/g, '\n')
-      .split('\n')
-      .map((line, i) => <span key={i}>{line}</span>)}
-  </div>
-  <div className="ticketValues">
-    {String(editorSettings.ticketValues ?? 'Таны нэр\nТаны сонголт\nВидео + Quiz\nProgress tracking')
-      .replace(/\\n/g, '\n')
-      .split('\n')
-      .map((line, i) => <strong key={i}>{line}</strong>)}
-  </div>
-</div>
-<div className="ticketLine" />
-<div className="ticketBottom">
-  {editorSettings.ticketBottom ?? 'START LEARNING →'}
-</div>
-</div></div></div></section>
+    </p><form className="search" onSubmit={searchNow}><span>⌕</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={home.hero.search_placeholder}/><button>{home.hero.search_button}</button></form></div><div className="heroStage" style={{ position: 'relative', minWidth: 0, alignSelf: 'stretch' }}><HangulViewer variant="hero" /></div></div></section>
   
   <section className="section">
     <div className="wrap">

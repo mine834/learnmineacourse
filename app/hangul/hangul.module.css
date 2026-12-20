@@ -446,3 +446,155 @@
     animation: none;
   }
 }
+
+/* ================================================================== */
+/* Hero variant: the viewer sits in the homepage hero's right column   */
+/* ================================================================== */
+.page.hero {
+  --ink: #0e1b33;
+  --line: rgba(14, 27, 51, 0.25);
+  height: 100%;
+  min-height: 720px;
+  background: none;
+  overflow: visible;
+  font-family: var(--serif);
+}
+
+.hero .stage {
+  height: 100%;
+  min-height: 720px;
+  padding: 0;
+}
+
+.hero .cover {
+  left: 50%;
+  top: 42%;
+  font-size: min(36vw, 560px);
+}
+.hero .coverOutline {
+  color: rgba(255, 255, 255, 0.2);
+  -webkit-text-stroke: 0;
+}
+.hero .coverSolid {
+  display: none;
+}
+
+.hero .waiting {
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+}
+
+.hero .card {
+  top: 36px;
+  right: 0;
+  width: 230px;
+  padding-top: 16px;
+}
+.hero .card h2 {
+  font-size: 23px;
+}
+.hero .card p:last-child {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.hero .panel {
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  width: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  padding: 14px 18px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(32, 92, 160, 0.18);
+}
+.hero .group,
+.hero .slide {
+  margin: 0;
+}
+.hero .slide input {
+  width: 120px;
+}
+.hero .actions {
+  margin: 0;
+}
+.hero .solid {
+  padding: 12px 20px;
+  font-size: 12px;
+}
+.hero .sound {
+  justify-self: auto;
+  padding: 8px 14px;
+  font-size: 11px;
+}
+.page .group button,
+.page .ghost,
+.page .solid,
+.page .sound {
+  font-family: var(--mono), var(--serif-kr), monospace;
+  line-height: 1.2;
+}
+
+@media (max-width: 1050px) {
+  .page.hero,
+  .hero .stage {
+    min-height: 0;
+    height: auto;
+  }
+  .hero .stage {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+  }
+  .hero .viewer {
+    position: relative;
+    inset: auto;
+    height: 460px;
+  }
+  .hero .cover {
+    top: 230px;
+    font-size: min(60vw, 400px);
+  }
+  .hero .waiting {
+    top: 230px;
+  }
+  .hero .card,
+  .hero .panel {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: auto;
+    margin: 0 0 18px;
+  }
+  .hero .card {
+    order: 1;
+  }
+  .hero .panel {
+    order: 2;
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero .viewer {
+    height: 380px;
+  }
+  .hero .cover,
+  .hero .waiting {
+    top: 190px;
+  }
+  .hero .panel {
+    justify-content: flex-start;
+    border-radius: 22px;
+  }
+}
